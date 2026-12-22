@@ -1,0 +1,15 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-22T20:07:34.973Z",
+        "reason": "User asked to keep the current look; Inter is the incumbent UI face."
+      }
+    ]
+  }
+}

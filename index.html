@@ -29,96 +29,104 @@
 
 <main>
   <div id="install-panel" hidden><button class="refresh-btn" id="install-app">Instalar app</button><p id="install-help" hidden>En Safari, tocá Compartir y elegí “Agregar a inicio”. Activá “Abrir como app” si aparece.</p></div>
+
+  <section class="tonight" aria-label="Elegir juego">
+    <div class="tonight-top">
+      <div class="filter-group search-group">
+        <label class="filter-label" for="search-input">Buscar</label>
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" class="search-input" id="search-input" placeholder="Título del juego" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="filter-group player-group">
+        <label class="filter-label" for="player-count">Cantidad de jugadores</label>
+        <div class="player-row">
+          <input type="number" class="player-input" id="player-count" min="1" max="20" placeholder="Cualquiera" aria-label="Cantidad de jugadores">
+          <span class="player-unit">personas</span>
+        </div>
+      </div>
+
+      <button class="random-btn" id="random-btn">🎲 Sorprendeme</button>
+    </div>
+
+    <div class="tonight-filters">
+      <div class="filter-group">
+        <div class="filter-label">Tiempo</div>
+        <div class="chip-row" id="time-chips">
+          <button class="chip active" data-value="all">Cualquiera</button>
+          <button class="chip" data-value="short">&lt;30 min</button>
+          <button class="chip" data-value="mid">30–60 min</button>
+          <button class="chip" data-value="long">60+ min</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">Complejidad</div>
+        <div class="chip-row" id="cx-chips">
+          <button class="chip active" data-value="all">Todas</button>
+          <button class="chip" data-value="light">Liviano</button>
+          <button class="chip" data-value="med">Medio</button>
+          <button class="chip" data-value="heavy">Complejo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <details class="filters-panel">
     <summary>Filtros</summary>
     <div class="filters">
-    <div class="filter-group search-group">
-      <label class="filter-label" for="search-input">Buscar</label>
-      <div class="search-row">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input type="search" class="search-input" id="search-input" placeholder="Título del juego" autocomplete="off">
+      <div class="filter-group">
+        <label class="filter-label" for="best-for-count">Best for</label>
+        <div class="player-row">
+          <input type="number" class="player-input" id="best-for-count" min="1" max="20" placeholder="Cualquiera" aria-label="Best for">
+          <span class="player-unit">personas</span>
+        </div>
       </div>
-    </div>
 
-    <div class="filter-group">
-      <label class="filter-label" for="best-for-count">Best for</label>
-      <div class="player-row">
-        <input type="number" class="player-input" id="best-for-count" min="1" max="20" placeholder="Cualquiera" aria-label="Best for">
-        <span style="font-size:13px; color:var(--text-muted)">personas</span>
+      <div class="filter-group">
+        <div class="filter-label">Dueño</div>
+        <div class="chip-row" id="owner-chips">
+          <button class="chip active" data-value="all">Todos</button>
+          <button class="chip" data-value="Eze">Eze</button>
+          <button class="chip" data-value="Eli">Eli</button>
+        </div>
       </div>
-    </div>
 
-    <div class="filter-group">
-      <label class="filter-label" for="player-count">Cantidad de jugadores</label>
-      <div class="player-row">
-        <input type="number" class="player-input" id="player-count" min="1" max="20" placeholder="Cualquiera" aria-label="Cantidad de jugadores">
-        <span style="font-size:13px; color:var(--text-muted)">personas</span>
+      <div class="filter-group">
+        <div class="filter-label">Categoría</div>
+        <div class="chip-row" id="cat-chips">
+          <button class="chip active" data-value="all">Todas</button>
+          <button class="chip" data-value="party">Party</button>
+          <button class="chip" data-value="estrategia">Estrategia</button>
+          <button class="chip" data-value="cartas">Cartas</button>
+          <button class="chip" data-value="coop">Cooperativo</button>
+          <button class="chip" data-value="abstracto">Abstracto</button>
+        </div>
       </div>
-    </div>
 
-    <div class="filter-group">
-      <div class="filter-label">Dueño</div>
-      <div class="chip-row" id="owner-chips">
-        <button class="chip active" data-value="all">Todos</button>
-        <button class="chip" data-value="Eze">Eze</button>
-        <button class="chip" data-value="Eli">Eli</button>
+      <div class="filter-group">
+        <div class="filter-label">Modo</div>
+        <div class="chip-row" id="mode-chips">
+          <button class="chip active" data-value="all">Todos</button>
+          <button class="chip" data-value="coop">Cooperativo</button>
+          <button class="chip" data-value="comp">Competitivo</button>
+        </div>
       </div>
-    </div>
 
-    <div class="filter-group">
-      <div class="filter-label">Categoría</div>
-      <div class="chip-row" id="cat-chips">
-        <button class="chip active" data-value="all">Todas</button>
-        <button class="chip" data-value="party">Party</button>
-        <button class="chip" data-value="estrategia">Estrategia</button>
-        <button class="chip" data-value="cartas">Cartas</button>
-        <button class="chip" data-value="coop">Cooperativo</button>
-        <button class="chip" data-value="abstracto">Abstracto</button>
+      <div class="filter-group">
+        <div class="filter-label">Mecánica</div>
+        <select class="mechanic-select" id="mechanic-select" data-all aria-label="Filtrar por mecánica">
+          <option value="all">Todas</option>
+        </select>
       </div>
-    </div>
-
-    <div class="filter-group">
-      <div class="filter-label">Complejidad</div>
-      <div class="chip-row" id="cx-chips">
-        <button class="chip active" data-value="all">Todas</button>
-        <button class="chip" data-value="light">Liviano</button>
-        <button class="chip" data-value="med">Medio</button>
-        <button class="chip" data-value="heavy">Complejo</button>
-      </div>
-    </div>
-
-    <div class="filter-group">
-      <div class="filter-label">Tiempo</div>
-      <div class="chip-row" id="time-chips">
-        <button class="chip active" data-value="all">Cualquiera</button>
-        <button class="chip" data-value="short">&lt;30 min</button>
-        <button class="chip" data-value="mid">30–60 min</button>
-        <button class="chip" data-value="long">60+ min</button>
-      </div>
-    </div>
-
-    <div class="filter-group">
-      <div class="filter-label">Modo</div>
-      <div class="chip-row" id="mode-chips">
-        <button class="chip active" data-value="all">Todos</button>
-        <button class="chip" data-value="coop">Cooperativo</button>
-        <button class="chip" data-value="comp">Competitivo</button>
-      </div>
-    </div>
-
-    <div class="filter-group">
-      <div class="filter-label">Mecánica</div>
-      <select class="mechanic-select" id="mechanic-select" data-all aria-label="Filtrar por mecánica">
-        <option value="all">Todas</option>
-      </select>
-    </div>
     </div>
   </details>
 
   <div class="results-bar">
     <span class="results-count" id="results-count"></span>
     <span class="bgg-status" id="bgg-status"></span>
-    <button class="random-btn" id="random-btn">🎲 Sorprendeme</button>
   </div>
 
   <div id="content">
